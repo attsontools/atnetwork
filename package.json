@@ -17,7 +17,7 @@
     "tauri:build": "node scripts/tauri-build.mjs"
   },
   "dependencies": {
-    "@attson/plugin-sdk": "https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/f09e4252985b0b4c92a70d88b8faab77d7e4b57d.tar.gz",
+    "@attson/plugin-sdk": "https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/c037669a13b98c5d63c6f19c8ee846a63e40c688.tar.gz",
     "@tauri-apps/api": "2.12.3",
     "naive-ui": "2.44.1",
     "vue": "3.5.33"

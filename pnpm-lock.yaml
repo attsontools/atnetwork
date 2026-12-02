@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@attson/plugin-sdk':
-        specifier: https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/f09e4252985b0b4c92a70d88b8faab77d7e4b57d.tar.gz
-        version: https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/f09e4252985b0b4c92a70d88b8faab77d7e4b57d.tar.gz
+        specifier: https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/c037669a13b98c5d63c6f19c8ee846a63e40c688.tar.gz
+        version: https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/c037669a13b98c5d63c6f19c8ee846a63e40c688.tar.gz
       '@tauri-apps/api':
         specifier: 2.12.3
         version: 2.12.3
@@ -42,8 +42,8 @@ importers:
 
 packages:
 
-  '@attson/plugin-sdk@https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/f09e4252985b0b4c92a70d88b8faab77d7e4b57d.tar.gz':
-    resolution: {integrity: sha512-q0ty9MPCy5mGbC0RCSLXHN4HO0BBepgDALN694uX8JsK8U/eAilqdc8ZFmZ5RNIbDm/tIcBUmYgW+WXaM2tdLQ==, tarball: https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/f09e4252985b0b4c92a70d88b8faab77d7e4b57d.tar.gz}
+  '@attson/plugin-sdk@https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/c037669a13b98c5d63c6f19c8ee846a63e40c688.tar.gz':
+    resolution: {integrity: sha512-H78WBbirRQrgcQeiVwBVak8OahIJdoR8LUlMnMJUDwk/B+BGzYB5BYFGAfojgXznwLZdGmGqJmX4KTsxbD0w0A==, tarball: https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/c037669a13b98c5d63c6f19c8ee846a63e40c688.tar.gz}
     version: 0.1.0-alpha.2
     engines: {node: '>=22.6'}
 
@@ -720,7 +720,7 @@ packages:
 
 snapshots:
 
-  '@attson/plugin-sdk@https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/f09e4252985b0b4c92a70d88b8faab77d7e4b57d.tar.gz': {}
+  '@attson/plugin-sdk@https://gh-proxy.com/https://github.com/attsontools/attool-plugin-sdk/archive/c037669a13b98c5d63c6f19c8ee846a63e40c688.tar.gz': {}
 
   '@babel/helper-string-parser@7.29.15': {}
 
