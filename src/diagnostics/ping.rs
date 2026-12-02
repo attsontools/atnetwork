@@ -71,23 +71,30 @@ impl PingRunner for SystemPingRunner {
             let stdout = child.stdout.take().ok_or(PingRunError::Start)?;
             let stderr = child.stderr.take().ok_or(PingRunError::Start)?;
             let remaining = Arc::new(AtomicUsize::new(invocation.output_limit));
-            let stdout_task = tokio::spawn(read_capped(stdout, remaining.clone()));
-            let stderr_task = tokio::spawn(read_capped(stderr, remaining));
-
-            let status = tokio::time::timeout(invocation.deadline, child.wait()).await;
-            if status.is_err() {
-                let _ = child.kill().await;
-                let _ = child.wait().await;
-                let _ = stdout_task.await;
-                let _ = stderr_task.await;
-                return Err(PingRunError::Timeout);
+            let mut stdout_task = tokio::spawn(read_capped(stdout, remaining.clone()));
+            let mut stderr_task = tokio::spawn(read_capped(stderr, remaining));
+            let completion = tokio::time::timeout(invocation.deadline, async {
+                child.wait().await.map_err(|_| PingRunError::Start)?;
+                let stdout = (&mut stdout_task)
+                    .await
+                    .map_err(|_| PingRunError::Cancelled)??;
+                let stderr = (&mut stderr_task)
+                    .await
+                    .map_err(|_| PingRunError::Cancelled)??;
+                Ok(PingProcessOutput { stdout, stderr })
+            })
+            .await;
+            match completion {
+                Ok(result) => result,
+                Err(_) => {
+                    // Descendants can retain pipe handles after the direct child is killed.
+                    stdout_task.abort();
+                    stderr_task.abort();
+                    let _ = child.kill().await;
+                    let _ = child.wait().await;
+                    Err(PingRunError::Timeout)
+                }
             }
-            status
-                .map_err(|_| PingRunError::Timeout)?
-                .map_err(|_| PingRunError::Start)?;
-            let stdout = stdout_task.await.map_err(|_| PingRunError::Cancelled)??;
-            let stderr = stderr_task.await.map_err(|_| PingRunError::Cancelled)??;
-            Ok(PingProcessOutput { stdout, stderr })
         })
     }
 }

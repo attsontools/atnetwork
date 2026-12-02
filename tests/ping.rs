@@ -120,7 +120,7 @@ async fn terminates_a_process_at_the_deadline() {
 
     let directory = tempfile::tempdir().unwrap();
     let executable = directory.path().join("slow-ping");
-    std::fs::write(&executable, "#!/bin/sh\nsleep 5\n").unwrap();
+    std::fs::write(&executable, "#!/bin/sh\nsleep 5 &\nwait\n").unwrap();
     let mut permissions = std::fs::metadata(&executable).unwrap().permissions();
     permissions.set_mode(0o755);
     std::fs::set_permissions(&executable, permissions).unwrap();
