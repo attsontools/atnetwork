@@ -34,6 +34,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo fmt --check --all
       - run: cargo test
+      - name: Stage native service for desktop tests
+        run: pnpm stage:service
       - run: cargo test --manifest-path src-tauri/Cargo.toml
 
   build:
